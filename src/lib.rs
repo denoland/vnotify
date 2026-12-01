@@ -551,7 +551,7 @@ async fn refresh_worker(
       });
     }
     let num_revalidations = revalidate_futures.len();
-    FuturesUnordered::from_iter(revalidate_futures.into_iter())
+    FuturesUnordered::from_iter(revalidate_futures)
       .collect::<Vec<()>>()
       .await;
     if num_revalidations != 0 {
